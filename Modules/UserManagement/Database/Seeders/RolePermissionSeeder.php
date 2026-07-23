@@ -12,6 +12,7 @@ class RolePermissionSeeder extends Seeder
     {
         $roles = [
             ['name' => 'administrator', 'display_name' => 'مدیر سیستم', 'slug_fa' => 'مدیر-سیستم'],
+            ['name' => 'Super Admin', 'display_name' => 'مدیر کل', 'slug_fa' => 'مدیر-کل'],
             ['name' => 'operator', 'display_name' => 'اپراتور', 'slug_fa' => 'اپراتور'],
             ['name' => 'bank_employee', 'display_name' => 'کارمند بانک', 'slug_fa' => 'کارمند-بانک'],
             ['name' => 'customer', 'display_name' => 'مشتری', 'slug_fa' => 'مشتری'],
@@ -34,6 +35,7 @@ class RolePermissionSeeder extends Seeder
         }
 
         $permissions = [
+            'menu.users' => ['display_name' => 'مدیریت کاربران', 'slug_fa' => 'مدیریت-کاربران'],
             'users.view' => ['display_name' => 'مشاهده کاربران', 'slug_fa' => 'مشاهده-کاربران'],
             'users.create' => ['display_name' => 'ایجاد کاربر', 'slug_fa' => 'ایجاد-کاربر'],
             'users.update' => ['display_name' => 'ویرایش کاربر', 'slug_fa' => 'ویرایش-کاربر'],
@@ -61,5 +63,14 @@ class RolePermissionSeeder extends Seeder
 
         $admin = Role::findByName('administrator', 'web');
         $admin->syncPermissions(Permission::all());
+
+        $superAdmin = Role::firstOrCreate([
+            'name' => 'Super Admin',
+            'guard_name' => 'web',
+        ], [
+            'display_name' => 'مدیر کل',
+            'slug_fa' => 'مدیر-کل',
+        ]);
+        $superAdmin->syncPermissions(Permission::all());
     }
 }

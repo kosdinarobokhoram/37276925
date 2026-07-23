@@ -76,12 +76,30 @@ class UserController extends BaseController
                 'total' => $users->total(),
                 'per_page' => $users->perPage(),
             ],
-            'message' => 'Users fetched successfully.',
+            'message' => 'کاربران با موفقیت بارگذاری شدند.',
         ]);
     }
 
     public function store(Request $request): JsonResponse
     {
+        $messages = [
+            'name.required' => 'نام کاربر الزامی است.',
+            'name.string' => 'نام کاربر باید متنی باشد.',
+            'email.email' => 'ایمیل وارد شده معتبر نیست.',
+            'email.unique' => 'این ایمیل قبلاً ثبت شده است.',
+            'mobile.string' => 'شماره همراه باید متنی باشد.',
+            'mobile.unique' => 'این شماره همراه قبلاً ثبت شده است.',
+            'password.string' => 'رمز عبور باید متنی باشد.',
+            'password.min' => 'رمز عبور باید حداقل 6 کاراکتر باشد.',
+            'password.confirmed' => 'تأیید رمز عبور با رمز عبور مطابقت ندارد.',
+            'roles.array' => 'نقش‌ها باید آرایه باشند.',
+            'roles.*.string' => 'هر نقش باید یک رشته باشد.',
+            'permissions.array' => 'سطح دسترسی‌ها باید آرایه باشند.',
+            'permissions.*.string' => 'هر سطح دسترسی باید یک رشته باشد.',
+            'is_verified.boolean' => 'فیلد تأیید شده باید مقدار بولی باشد.',
+            'is_suspended.boolean' => 'فیلد معلق شده باید مقدار بولی باشد.',
+        ];
+
         $data = $request->validate([
             'name' => 'required|string',
             'email' => 'nullable|email|unique:users,email',
@@ -96,7 +114,7 @@ class UserController extends BaseController
             'roles.*' => 'string',
             'permissions' => 'nullable|array',
             'permissions.*' => 'string',
-        ]);
+        ], $messages);
 
         $user = User::create([
             'name' => $data['name'],
@@ -120,7 +138,7 @@ class UserController extends BaseController
         return response()->json([
             'success' => true,
             'data' => $user->load('roles'),
-            'message' => 'User created successfully.',
+            'message' => 'کاربر با موفقیت ایجاد شد.',
         ]);
     }
 
@@ -143,7 +161,7 @@ class UserController extends BaseController
                 'role_labels' => $record->roles->map(fn ($role) => $role->slug_fa ?? $role->display_name ?? $role->name)->values()->all(),
                 'permissions' => $record->getPermissionNames()->values()->all(),
             ],
-            'message' => 'User fetched successfully.',
+            'message' => 'کاربر با موفقیت دریافت شد.',
         ]);
     }
 
@@ -186,7 +204,7 @@ class UserController extends BaseController
         return response()->json([
             'success' => true,
             'data' => $record->fresh()->load('roles'),
-            'message' => 'User updated successfully.',
+            'message' => 'کاربر با موفقیت به‌روزرسانی شد.',
         ]);
     }
 
@@ -204,7 +222,7 @@ class UserController extends BaseController
         return response()->json([
             'success' => true,
             'data' => null,
-            'message' => 'User deleted successfully.',
+            'message' => 'کاربر با موفقیت حذف شد.',
         ]);
     }
 

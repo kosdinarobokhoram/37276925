@@ -155,6 +155,8 @@
           <input
             type="text"
             x-model="userSearch"
+            value=""
+            autocomplete="off"
             @input="debounceFetchUsers()"
             placeholder="جستجو بر اساس نام، ایمیل یا موبایل"
             class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-2 text-right text-sm shadow-sm outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-200"

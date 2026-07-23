@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 use Modules\UserManagement\Policies\PermissionPolicy;
 use Modules\UserManagement\Policies\RolePolicy;
 use Modules\UserManagement\Policies\UserPolicy;
@@ -37,5 +38,9 @@ class AuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerPolicies();
+
+        Gate::before(function (User $user, $ability) {
+            return $user->hasRole('Super Admin') ? true : null;
+        });
     }
 }

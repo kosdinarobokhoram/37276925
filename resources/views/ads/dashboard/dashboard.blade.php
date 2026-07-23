@@ -265,11 +265,12 @@ function dashboardApp() {
     async fetchUsers() {
       this.usersLoading = true;
       try {
+        const searchValue = typeof this.userSearch === 'string' ? this.userSearch.trim() : '';
         const { data } = await axios.get('/api/v1/users', {
           params: {
             page: this.userPage,
             per_page: this.usersPerPage,
-            search: this.userSearch ? this.userSearch.trim() : undefined,
+            search: searchValue || undefined,
           },
         });
         const payload = data?.data ?? [];

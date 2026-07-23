@@ -29,6 +29,38 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(RolePermissionSeeder::class);
+
+        // Seed admin and customer demo users
+        $adminUser = User::updateOrCreate(
+            ['mobile' => '09134576502'],
+            [
+                'name' => 'Admin User',
+                'email' => '09134576502@example.com',
+                'password' => bcrypt('Password123!'),
+                'status' => 'active',
+                'is_verified' => true,
+                'is_suspended' => false,
+                'moderation_note' => 'Admin demo user',
+                'email_verified_at' => now(),
+            ]
+        );
+        $adminUser->syncRoles(['administrator', 'Super Admin']);
+
+        $customerUser = User::updateOrCreate(
+            ['mobile' => '09103852437'],
+            [
+                'name' => 'Customer User',
+                'email' => '09103852437@example.com',
+                'password' => bcrypt('Password123!'),
+                'status' => 'active',
+                'is_verified' => true,
+                'is_suspended' => false,
+                'moderation_note' => 'Customer demo user',
+                'email_verified_at' => now(),
+            ]
+        );
+        $customerUser->syncRoles(['customer']);
+
         $this->call(ProvinceSeeder::class);
         $this->call(BankFallbackSeeder::class);
         $this->call(BanksModuleSeeder::class);

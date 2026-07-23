@@ -9,12 +9,12 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
-$user = User::where('mobile', '09100000000')->first();
+$user = User::where('mobile', '09134576502')->first();
 if (! $user) {
     $user = new User();
-    $user->name = 'karbar';
-    $user->mobile = '09100000000';
-    $user->email = 'admin@example.com';
+    $user->name = 'Admin User';
+    $user->mobile = '09134576502';
+    $user->email = '09134576502@example.com';
     $user->password = Hash::make('admin');
     $user->save();
 }
